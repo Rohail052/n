@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartSearch</title>
+  <link rel="stylesheet" href="search.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <!-- Google Programmable Search Engine (CSE) - keep your cx or replace if needed -->
+  <script async src="https://cse.google.com/cse.js?cx=f3bd42b94d3e64d43"></script>
+</head>
+<body class="page-fade-in">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <header class="header slide-in">
+      <h1 class="title"><span class="type-holder"><span class="typewriter">SmartSearch</span></span> ✨</h1>
+      <p class="subtitle">Search smarter, faster, and beautifully</p>
+    </header>
+
+    <section class="controls">
+      <div class="tabs" role="tablist" aria-label="Search categories">
+        <button class="tab active" data-mode="all">All</button>
+        <button class="tab" data-mode="images">Images</button>
+        <button class="tab" data-mode="news">News</button>
+        <button class="tab" data-mode="videos">Videos</button>
+        <button class="tab tab-saved" id="openSaved">Saved</button>
+      </div>
+
+      <div class="toggles">
+        <label class="switch">
+          <input type="checkbox" id="safeToggle" checked />
+          <span class="slider"></span>
+          <span class="label">SafeSearch</span>
+        </label>
+
+        <label class="switch">
+          <input type="checkbox" id="themeToggle" />
+          <span class="slider"></span>
+          <span class="label">Dark</span>
+        </label>
+      </div>
+    </section>
+
+    <main class="main">
+      <div class="searchbar">
+        <div class="input-wrap">
+          <button id="focusKey" class="kbd" title="Press / to focus">/</button>
+          <input id="queryInput" type="search" placeholder="Search anything…" autocomplete="off" aria-label="Search query" />
+          <button id="clearBtn" class="icon-btn hidden" title="Clear">✖</button>
+          <button id="micBtn" class="icon-btn" title="Voice search">🎤</button>
+          <button id="searchBtn" class="cta" title="Search"><span class="cta-ripple"></span>Search</button>
+
+          <div id="loadingSpinner" class="spinner" aria-hidden="true"></div>
+        </div>
+
+        <div id="suggestBox" class="suggestions" role="listbox" aria-label="Suggestions"></div>
+
+        <div class="chips">
+          <div class="chip-group">
+            <span class="chip-title">Trending</span>
+            <div id="trendingChips" class="chip-row"></div>
+          </div>
+          <div class="chip-group">
+            <span class="chip-title">Recent</span>
+            <div id="recentChips" class="chip-row"></div>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label for="timeFilter">Time:</label>
+          <select id="timeFilter" aria-label="Time filter">
+            <option value="any">Anytime</option>
+            <option value="d">Past 24 hours</option>
+            <option value="w">Past week</option>
+            <option value="m">Past month</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="skeletons" class="skeletons" aria-hidden="true"></div>
+
+      <!-- RESULTS ONLY: This prevents Google from rendering its own search box -->
+      <div class="gcse-wrapper">
+        <div id="results-only"></div>
+      </div>
+
+      <div id="scrollSentinel" class="sentinel" aria-hidden="true"></div>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> SmartSearch · Made by Chrohail · Powered by Google</p>
+    </footer>
+  </div>
+
+  <button id="backToTop" class="back-top hidden" aria-label="Back to top">⬆</button>
+
+  <!-- Saved drawer -->
+  <aside id="savedDrawer" class="drawer" aria-hidden="true" aria-label="Saved results">
+    <div class="drawer-head">
+      <h2>Saved Results</h2>
+      <button id="closeSaved" class="icon-btn" aria-label="Close saved">✖</button>
+    </div>
+    <div id="savedList" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <button id="exportSaved" class="cta ghost">Export</button>
+      <button id="clearSaved" class="cta danger">Clear All</button>
+    </div>
+  </aside>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="icon-btn modal-close" aria-label="Close preview">✖</button>
+      <iframe id="previewFrame" title="Preview" frameborder="0"></iframe>
+      <div class="modal-actions">
+        <button id="copyLink" class="cta ghost">Copy Link</button>
+        <a id="openLink" class="cta" target="_blank" rel="noopener">Open</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="search.js"></script>
+</body>
+</html>
